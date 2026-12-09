@@ -38,7 +38,7 @@ Open `index.html` in a browser. No build step is required.
 The project is a static site and can be deployed from the repository root on Vercel with no build command.
 
 ## Latest prototype additions
-- Dedicated Indoor Cricket page and navigation.
+- Dedicated Indoor Cricket / Action Sports page and navigation (public listing describes Action Sports at Bull &amp; Bush as focused mainly on Action Cricket).
 - Interactive mock menu with search, category filters and a tasting-list demo. All menu dishes and BWP prices are fictional.
 - Scheduled event feed on the homepage and What's On page, including publish and expiry windows.
 - Event admin prototype at `/admin.html` with flyer upload, publish time, event start/end and event management list.
