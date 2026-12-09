@@ -1,0 +1,8 @@
+(() => {
+ const toggle=document.querySelector('.menu-toggle'),links=document.querySelector('.navlinks');
+ if(toggle&&links){toggle.addEventListener('click',()=>{const open=links.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));}
+ document.querySelectorAll('[data-year]').forEach(el=>el.textContent=new Date().getFullYear());
+ const toast=document.querySelector('.toast');
+ document.querySelectorAll('[data-demo-form]').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault();if(toast){toast.textContent='Prototype only — nothing has been sent or stored. The live booking flow will be connected after Bull & Bush confirms its process.';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),5000);}form.reset();}));
+ const date=document.querySelector('input[type="date"]');if(date)date.min=new Date().toISOString().split('T')[0];
+})();
