@@ -1,6 +1,6 @@
 (() => {
  const toggle=document.querySelector('.menu-toggle'),links=document.querySelector('.navlinks');
- if(toggle&&links){toggle.addEventListener('click',()=>{const open=links.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));}
+ if(toggle&&links){const closeMenu=()=>{links.classList.remove('open');toggle.setAttribute('aria-expanded','false');};toggle.addEventListener('click',()=>{const open=links.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));});links.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});}
  document.querySelectorAll('a[href],button').forEach(el=>{if(el.tagName==='A'&&!el.getAttribute('href')){el.setAttribute('href','#');el.addEventListener('click',e=>e.preventDefault());}});
  document.querySelectorAll('[data-year]').forEach(el=>el.textContent=new Date().getFullYear());
  const toast=document.querySelector('.toast');
