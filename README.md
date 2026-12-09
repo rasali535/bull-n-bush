@@ -31,6 +31,10 @@ However, the exact request/response schema, API base URL, public bot token and a
 - No real prices, dates, opening hours, phone number, address, booking provider or map have been asserted.
 - Replace all photography with authorized Bull & Bush imagery before production.
 
+## Client presentation
+
+See [PITCH-WALKTHROUGH.md](PITCH-WALKTHROUGH.md) for the suggested client demonstration flow, talk tracks, discovery questions and prototype limitations.
+
 ## Local preview
 Open `index.html` in a browser. No build step is required.
 
