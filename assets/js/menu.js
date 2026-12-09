@@ -1,0 +1,12 @@
+(() => {
+ const cards=[...document.querySelectorAll('.menu-item')],filters=[...document.querySelectorAll('[data-filter]')],search=document.querySelector('#menu-search'),empty=document.querySelector('#menu-empty'),list=document.querySelector('#tasting-items'),total=document.querySelector('#tasting-total'),clear=document.querySelector('#clear-tasting');
+ if(!cards.length||!list||!total)return;
+ let category='all';const basket=new Map();
+ const apply=()=>{const q=(search?.value||'').trim().toLowerCase();let visible=0;cards.forEach(card=>{const matchesCategory=category==='all'||card.dataset.category===category;const haystack=(card.dataset.name+' '+card.dataset.description).toLowerCase();const show=matchesCategory&&haystack.includes(q);card.hidden=!show;if(show)visible++;});if(empty)empty.hidden=visible>0;};
+ filters.forEach(btn=>btn.addEventListener('click',()=>{category=btn.dataset.filter;filters.forEach(f=>{const active=f===btn;f.classList.toggle('active',active);f.setAttribute('aria-pressed',String(active));});apply();}));
+ search?.addEventListener('input',apply);
+ const render=()=>{list.replaceChildren();let sum=0;for(const [name,item] of basket){sum+=item.price*item.qty;const row=document.createElement('div');row.className='tasting-row';const info=document.createElement('div');info.textContent=name;const detail=document.createElement('small');detail.textContent='Qty '+item.qty+' · P'+(item.price*item.qty);info.append(detail);const remove=document.createElement('button');remove.type='button';remove.textContent='Remove';remove.setAttribute('aria-label','Remove '+name);remove.addEventListener('click',()=>{basket.delete(name);render();});row.append(info,remove);list.append(row);}total.textContent='P'+sum.toLocaleString('en-BW');clear.disabled=basket.size===0;if(!basket.size){const hint=document.createElement('p');hint.className='tasting-hint';hint.textContent='Your list is empty. Add a dish to try it out.';list.append(hint);}};
+ cards.forEach(card=>card.querySelector('.add-item')?.addEventListener('click',()=>{const name=card.dataset.name,existing=basket.get(name);if(existing)existing.qty++;else basket.set(name,{price:Number(card.dataset.price),qty:1});render();const button=card.querySelector('.add-item');button.textContent='Added ✓';setTimeout(()=>{button.textContent='Add to list +';},850);}));
+ clear?.addEventListener('click',()=>{basket.clear();render();});
+ render();apply();
+})();
