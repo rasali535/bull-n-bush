@@ -36,3 +36,17 @@ Open `index.html` in a browser. No build step is required.
 
 ## Deployment
 The project is a static site and can be deployed from the repository root on Vercel with no build command.
+
+## Latest prototype additions
+- Dedicated Indoor Cricket page and navigation.
+- Interactive mock menu with search, category filters and a tasting-list demo. All menu dishes and BWP prices are fictional.
+- Scheduled event feed on the homepage and What's On page, including publish and expiry windows.
+- Event admin prototype at `/admin.html` with flyer upload, publish time, event start/end and event management list.
+- Venue photography sourced from public Bull & Bush listings. Commercial image-use permission must be confirmed before launch.
+
+### Important event-admin limitation
+The current event manager uses browser localStorage. Events and flyer uploads are visible only in the same browser/device. It is a workflow demo, not yet a secure shared publishing service. Production requires authenticated staff roles, shared database/object storage, and a server-side public events API that enforces publish and expiry times.
+
+### Photo source notes
+- Gabs Guide venue interior: https://www.gabsguide.co.bw/
+- Tripadvisor Bull & Bush Pub gallery: https://www.tripadvisor.com/Restaurant_Review-g293767-d1212052-Reviews-Bull_Bush_Pub-Gaborone_South_East_District.html
